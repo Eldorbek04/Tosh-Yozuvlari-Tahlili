@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qadimgi Tosh Yozuvlari Tahlili</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-glyph">𓂀</div>
+        <div class="site-title">Qadimgi Tosh Yozuvlari</div>
+        <div class="site-sub">Tarix · Ma'no · Ovozli O'qish</div>
+    </div>
+
+    <div class="main">
+
+        <!-- PDF CARD -->
+        <div class="card">
+            <div class="card-label">📚 Manba Kitob (PDF)</div>
+            <div class="pdf-notice">
+                <span>📖</span>
+                <span id="pdfName">Qadimiy kitob tanlanmagan</span>
+                <span id="pdfStatus" class="pdf-none">— yuklanmagan</span>
+                <button class="pdf-choose-btn"
+                    onclick="document.getElementById('pdfFileInput').click()">Tanlash</button>
+                <input type="file" id="pdfFileInput" accept="application/pdf">
+            </div>
+        </div>
+
+        <!-- IMAGE UPLOAD CARD -->
+        <div class="card">
+            <div class="card-label">🪨 Tosh Yozuvi Rasmi</div>
+
+            <div class="drop-zone" id="dropZone">
+                <input type="file" id="imgInput" accept="image/*">
+                <div class="drop-icon">🏛</div>
+                <div class="drop-text">Tosh yozuvi rasmini bu yerga tashlang</div>
+                <div class="drop-hint">yoki bosing — JPG, PNG, WEBP, GIF</div>
+            </div>
+
+            <div id="imgWrap">
+                <img id="previewImg" src="" alt="rasm">
+                <div class="badge">𓀀 Yozuv rasmi</div>
+            </div>
+
+            <div class="err" id="mainErr"></div>
+
+            <button class="analyze-btn" id="analyzeBtn" disabled onclick="analyze()">
+                <span>⚡</span> Tahlil Qilish
+            </button>
+        </div>
+
+        <!-- SPINNER -->
+        <div class="card spinner-wrap" id="spinnerCard">
+            <div class="spin"></div>
+            <div class="spin-msg" id="spinMsg">Qadimiy yozuvlar sirlari ochilmoqda...</div>
+        </div>
+
+        <!-- RESULT -->
+        <div class="card result-card" id="resultCard">
+            <div class="card-label">📜 Tahlil Natijasi</div>
+
+            <div class="result-body" id="resultBody"></div>
+
+            <!-- PDF EXCERPT -->
+            <div class="excerpt-box" id="excerptBox" style="display:none">
+                <div class="excerpt-label">📚 KITOBDAN OID BO'LIM</div>
+                <div class="excerpt-text" id="excerptText"></div>
+            </div>
+
+            <!-- AUDIO -->
+            <div class="audio-row">
+                <button class="audio-btn" onclick="speak()">🔊 Matnni O'qib Ber</button>
+                <button class="audio-btn audio-stop" onclick="stopSpeak()">⏹ To'xtat</button>
+                <span class="audio-status" id="audioStatus"></span>
+            </div>
+        </div>
+
+    </div>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
